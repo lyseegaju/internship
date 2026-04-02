@@ -1,13 +1,13 @@
 const express = require("express");
 const bodyParser = require("body-parser");
-const db = require("./config/db"); // simple connection
+const db = require("./config/db"); 
 
 const app = express();
 app.use(express.json());
 app.use(bodyParser.json());
 
 
-// CREATE Service
+// CRUD on  Service
 app.post("/services", (req, res) => {
     const { ServiceCode, ServiceName, ServicePrice } = req.body;
     const sql = "INSERT INTO Services (ServiceCode, ServiceName, ServicePrice) VALUES (?, ?, ?)";
@@ -17,7 +17,7 @@ app.post("/services", (req, res) => {
     });
 });
 
-// READ Services
+
 app.get("/services", (req, res) => {
     db.query("SELECT * FROM Services", (err, results) => {
         if (err) return res.status(500).json(err);
@@ -25,7 +25,7 @@ app.get("/services", (req, res) => {
     });
 });
 
-// UPDATE Service
+
 app.put("/services/:id", (req, res) => {
     const { ServiceName, ServicePrice } = req.body;
     const sql = "UPDATE Services SET ServiceName=?, ServicePrice=? WHERE ServiceCode=?";
@@ -35,7 +35,7 @@ app.put("/services/:id", (req, res) => {
     });
 });
 
-// DELETE Service
+
 app.delete("/services/:id", (req, res) => {
     const sql = "DELETE FROM Services WHERE ServiceCode=?";
     db.query(sql, [req.params.id], (err) => {
@@ -46,8 +46,8 @@ app.delete("/services/:id", (req, res) => {
 
 
 
+// CRUD on Car
 
-// CREATE Car
 app.post("/cars", (req, res) => {
     const { PlateNumber, type, Model, ManufacturingYear, DriverPhone, MechanicName } = req.body;
     const sql = "INSERT INTO Car (PlateNumber, type, Model, ManufacturingYear, DriverPhone, MechanicName) VALUES (?, ?, ?, ?, ?, ?)";
@@ -57,7 +57,7 @@ app.post("/cars", (req, res) => {
     });
 });
 
-// READ Cars
+
 app.get("/cars", (req, res) => {
     db.query("SELECT * FROM Car", (err, results) => {
         if (err) return res.status(500).json(err);
@@ -65,7 +65,7 @@ app.get("/cars", (req, res) => {
     });
 });
 
-// UPDATE Car
+
 app.put("/cars/:plate", (req, res) => {
     const { type, Model, ManufacturingYear, DriverPhone, MechanicName } = req.body;
     const sql = "UPDATE Car SET type=?, Model=?, ManufacturingYear=?, DriverPhone=?, MechanicName=? WHERE PlateNumber=?";
@@ -75,7 +75,7 @@ app.put("/cars/:plate", (req, res) => {
     });
 });
 
-// DELETE Car
+
 app.delete("/cars/:plate", (req, res) => {
     const sql = "DELETE FROM Car WHERE PlateNumber=?";
     db.query(sql, [req.params.plate], (err) => {
@@ -87,7 +87,7 @@ app.delete("/cars/:plate", (req, res) => {
 
 
 
-// CREATE ServiceRecord
+// CRUD on ServiceRecord
 app.post("/records", (req, res) => {
     const { RecordNumber, ServiceDate, PlateNumber, ServiceCode } = req.body;
     const sql = "INSERT INTO ServiceRecord (RecordNumber, ServiceDate, PlateNumber, ServiceCode) VALUES (?, ?, ?, ?)";
@@ -97,7 +97,7 @@ app.post("/records", (req, res) => {
     });
 });
 
-// READ ServiceRecords
+
 app.get("/records", (req, res) => {
     db.query("SELECT * FROM ServiceRecord", (err, results) => {
         if (err) return res.status(500).json(err);
@@ -105,7 +105,7 @@ app.get("/records", (req, res) => {
     });
 });
 
-// UPDATE ServiceRecord
+
 app.put("/records/:id", (req, res) => {
     const { ServiceDate, PlateNumber, ServiceCode } = req.body;
     const sql = "UPDATE ServiceRecord SET ServiceDate=?, PlateNumber=?, ServiceCode=? WHERE RecordNumber=?";
@@ -115,7 +115,7 @@ app.put("/records/:id", (req, res) => {
     });
 });
 
-// DELETE ServiceRecord
+
 app.delete("/records/:id", (req, res) => {
     const sql = "DELETE FROM ServiceRecord WHERE RecordNumber=?";
     db.query(sql, [req.params.id], (err) => {
@@ -127,7 +127,7 @@ app.delete("/records/:id", (req, res) => {
 
 
 
-// CREATE Payment
+// CRUD on Payment
 app.post("/payments", (req, res) => {
     const { PaymentNumber, AmountPaid, PaymentDate, RecordNumber } = req.body;
     const sql = "INSERT INTO Payment (PaymentNumber, AmountPaid, PaymentDate, RecordNumber) VALUES (?, ?, ?, ?)";
@@ -137,7 +137,7 @@ app.post("/payments", (req, res) => {
     });
 });
 
-// READ Payments
+
 app.get("/payments", (req, res) => {
     db.query("SELECT * FROM Payment", (err, results) => {
         if (err) return res.status(500).json(err);
@@ -145,7 +145,7 @@ app.get("/payments", (req, res) => {
     });
 });
 
-// UPDATE Payment
+
 app.put("/payments/:id", (req, res) => {
     const { AmountPaid, PaymentDate, RecordNumber } = req.body;
     const sql = "UPDATE Payment SET AmountPaid=?, PaymentDate=?, RecordNumber=? WHERE PaymentNumber=?";
@@ -155,7 +155,7 @@ app.put("/payments/:id", (req, res) => {
     });
 });
 
-// DELETE Payment
+
 app.delete("/payments/:id", (req, res) => {
     const sql = "DELETE FROM Payment WHERE PaymentNumber=?";
     db.query(sql, [req.params.id], (err) => {
